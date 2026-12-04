@@ -25,6 +25,7 @@ body { font-size: 16px; }
 h2, .bottom-grid h2 { font-size: 24px; }
 h2 > span, .section-meta { font-size: 13px; }
 .contributor-role { font-size: 18px; }
+.contributor-role + .contributor-role { margin-top: 4px; }
 .role { font-size: 16px; }
 .brand { font-size: 15px; }
 .mode, .local, .eyebrow, .kicker, .location, .avatar-wrap > span { font-size: 12px; }

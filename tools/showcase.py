@@ -18,13 +18,15 @@ def build_showcase(root, user, repos):
             project[kind] += 1
             if kind == 'prs' and item['pull_request'].get('merged_at'):
                 project['merged'] += 1
-    projects = sorted(projects.values(), key=lambda p: (p['repo'] != 'RL-Align/RL-Kernel', -p['prs'], p['repo']))
+    priority = {'rl-align/rl-kernel': 0, 'tile-ai/tilelang': 1}
+    roles = {'rl-align/rl-kernel': 'MAINTAINER', 'tile-ai/tilelang': 'ACTIVE CONTRIBUTOR'}
+    projects = sorted(projects.values(), key=lambda p: (priority.get(p['repo'].lower(), 2), -p['prs'], p['repo']))
     featured = sorted([r for r in repos if not r['fork'] and r['stargazers_count'] > 0], key=lambda r: (-r['stargazers_count'], r['name']))[:3]
     rows, markdown, table = [], [], []
     for p in projects:
         repo = p['repo']
         p['url'] = f'https://github.com/{repo}/issues?q=' + quote(f'author:{user["login"]}', safe='')
-        role = 'MAINTAINER' if repo == 'RL-Align/RL-Kernel' else 'PUBLIC CONTRIBUTIONS'
+        role = roles.get(repo.lower(), 'PUBLIC CONTRIBUTIONS')
         rows.append(f'<a class="project" href="{escape(p["url"], quote=True)}" target="_blank" rel="noreferrer"><span><span class="project-name">{escape(repo)}</span><span class="project-sub">{role}</span></span><span class="project-arrow">↗</span></a>')
         markdown.append(f'| [{repo}]({p["url"]}) | {role} |')
         table.append(f'<tr><td><a href="{escape(p["url"], quote=True)}">{escape(repo)}</a></td><td>{role}</td></tr>')
